@@ -1,0 +1,14 @@
+{
+ "platform": "x",
+ "note": "video uploaded, the tweet was refused with 403, retried once with the image",
+ "calls": [
+  {"url": "https://example.test/video/p-3.mp4", "method": "GET", "status": 200, "body": null},
+  {"url": "https://api.x.com/2/media/upload/initialize", "method": "POST", "status": 200, "body": {"data": {"id": "v-2"}}},
+  {"url": "https://api.x.com/2/media/upload/v-2/append", "method": "POST", "status": 200, "body": {}},
+  {"url": "https://api.x.com/2/media/upload/v-2/finalize", "method": "POST", "status": 200, "body": {"data": {"processing_info": {"state": "succeeded"}}}},
+  {"url": "https://api.x.com/2/tweets", "method": "POST", "status": 403, "body": {"errors": [{"message": "over the duration cap"}]}},
+  {"url": "https://api.x.com/2/media/upload", "method": "POST", "status": 200, "body": {"data": {"id": "m-2"}}},
+  {"url": "https://api.x.com/2/tweets", "method": "POST", "status": 200, "body": {"data": {"id": "t-3"}}},
+  {"url": "https://api.x.com/2/tweets/t-3", "method": "GET", "status": 200, "body": {"data": {"id": "t-3"}}}
+ ]
+}

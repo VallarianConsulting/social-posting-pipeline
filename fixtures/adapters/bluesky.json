@@ -1,0 +1,11 @@
+{
+ "platform": "bluesky",
+ "note": "session, blob upload, createRecord, then getRecord for the read-back",
+ "calls": [
+  {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "status": 200, "body": {"accessJwt": "jwt", "did": "did:plc:abc123"}},
+  {"url": "https://bsky.social/xrpc/com.atproto.repo.uploadBlob", "method": "POST", "status": 200, "body": {"blob": {"ref": "b1"}}},
+  {"url": "https://bsky.social/xrpc/com.atproto.repo.createRecord", "method": "POST", "status": 200, "body": {"uri": "at://did:plc:abc123/app.bsky.feed.post/rkey1"}},
+  {"url": "https://bsky.social/xrpc/com.atproto.server.createSession", "method": "POST", "status": 200, "body": {"accessJwt": "jwt", "did": "did:plc:abc123"}},
+  {"url": "https://bsky.social/xrpc/com.atproto.repo.getRecord?repo=did%3Aplc%3Aabc123&collection=app.bsky.feed.post&rkey=rkey1", "method": "GET", "status": 200, "body": {"uri": "at://did:plc:abc123/app.bsky.feed.post/rkey1"}}
+ ]
+}

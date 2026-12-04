@@ -11,7 +11,7 @@
  */
 import { getDayState } from './planner.ts';
 import { postingEnabled, selectTodaysPost, isDated } from './gate.ts';
-import { Store } from './store.ts';
+import { Store, ClaimKey } from './store.ts';
 import { fitChars, fitForX, fitGraphemes, fitInstagram } from './text.ts';
 import type { Fetcher, LibraryPost, Publisher } from './types.ts';
 
@@ -78,8 +78,8 @@ export async function runOnce(deps: RunDeps): Promise<RunReport> {
 
   const only = Array.isArray(post.platforms) ? new Set(post.platforms) : null;
   const chosen = only ? deps.adapters.filter((a) => only.has(a.name)) : deps.adapters;
-  const enabled = chosen.filter((a) => a.enabled(deps.env));
-  report.dry_run_platforms = chosen.filter((a) => !a.enabled(deps.env)).map((a) => a.name);
+  const enabled = chosen.filter((a) => a.enabled());
+  report.dry_run_platforms = chosen.filter((a) => !a.enabled()).map((a) => a.name);
 
   if (enabled.length === 0) {
     await deps.store.log({
@@ -115,7 +115,7 @@ export async function runOnce(deps: RunDeps): Promise<RunReport> {
       // Nothing was created, so the slot is released for a retry.
       await deps.store.settle(key, deps.runId, 'failed');
       report.results[adapter.name] = { status: 'failed', error: r.error };
-      await safeRecord(deps.store, key, deps.runId, { status: 'failed', run_id: deps.runId });
+      await safeRecord(deps.store, key, deps.runId, { status: 'failed' });
       continue;
     }
     const back = await adapter.readBack(r.id as string, deps.fetcher);
@@ -124,16 +124,14 @@ export async function runOnce(deps: RunDeps): Promise<RunReport> {
     await deps.store.settle(key, deps.runId, 'posted');
     // The record is what the day counter reads. If it fails, the claim still stands: a post that is live
     // but unrecorded must not be posted again by a retry.
-    await safeRecord(deps.store, key, deps.runId, {
-      status: 'posted', external_id: r.id ?? null, confirmed: back.confirmed, run_id: deps.runId,
-    });
+    await safeRecord(deps.store, key, deps.runId, { status: 'posted', external_id: r.id ?? null, confirmed: back.confirmed });
   }
   return report;
 }
 
-async function safeRecord(store: Store, key: ClaimKey, runId: string, extra: Record<string, unknown>): Promise<void> {
+async function safeRecord(store: Store, key: ClaimKey, runId: string, r: { status: 'posted' | 'failed'; external_id?: string | null; confirmed?: boolean }): Promise<void> {
   try {
-    await store.log({ day: key.day, platform: key.platform, content_id: key.contentId, ...extra });
+    await store.log({ day: key.day, platform: key.platform, content_id: key.contentId, status: r.status, external_id: r.external_id ?? null, confirmed: r.confirmed ?? false, run_id: runId });
   } catch {
     // Named, not silent: the run reports what it did, and the claim is what protects the next run.
   }

@@ -1,0 +1,12 @@
+{
+ "platform": "x",
+ "note": "chunked video: download, INIT, one APPEND, FINALIZE, STATUS succeeded, then the tweet and read-back",
+ "calls": [
+  {"url": "https://example.test/video/p-3.mp4", "status": 200, "body": null},
+  {"url": "https://api.x.com/2/media/upload/initialize", "method": "POST", "status": 200, "body": {"data": {"id": "v-1"}}},
+  {"url": "https://api.x.com/2/media/upload/v-1/append", "method": "POST", "status": 200, "body": {}},
+  {"url": "https://api.x.com/2/media/upload/v-1/finalize", "method": "POST", "status": 200, "body": {"data": {"processing_info": {"state": "succeeded"}}}},
+  {"url": "https://api.x.com/2/tweets", "method": "POST", "status": 200, "body": {"data": {"id": "t-2"}}},
+  {"url": "https://api.x.com/2/tweets/t-2", "method": "GET", "status": 200, "body": {"data": {"id": "t-2"}}}
+ ]
+}

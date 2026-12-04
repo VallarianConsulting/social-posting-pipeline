@@ -1,0 +1,10 @@
+{
+ "platform": "instagram",
+ "note": "container, bounded wait to FINISHED, publish, read-back",
+ "calls": [
+  {"url": "https://graph.facebook.com/v26.0/ig-1/media", "method": "POST", "status": 200, "body": {"id": "igc-1"}},
+  {"url": "https://graph.facebook.com/v26.0/igc-1?fields=status_code&access_token=igtoken", "method": "GET", "status": 200, "body": {"status_code": "FINISHED"}},
+  {"url": "https://graph.facebook.com/v26.0/ig-1/media_publish", "method": "POST", "status": 200, "body": {"id": "ig-1"}},
+  {"url": "https://graph.facebook.com/v26.0/ig-1?access_token=igtoken", "method": "GET", "status": 200, "body": {"id": "ig-1"}}
+ ]
+}

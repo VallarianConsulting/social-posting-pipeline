@@ -1,0 +1,8 @@
+{
+ "platform": "facebook",
+ "note": "text-only post goes to feed, not photos",
+ "calls": [
+  {"url": "https://graph.facebook.com/v26.0/pg-1/feed", "method": "POST", "status": 200, "body": {"post_id": "fb-2"}},
+  {"url": "https://graph.facebook.com/v26.0/fb-2?access_token=fbtoken", "method": "GET", "status": 200, "body": {"id": "fb-2"}}
+ ]
+}

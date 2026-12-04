@@ -1,0 +1,8 @@
+{
+ "platform": "x",
+ "note": "image over the 5 MB cap: no upload call, text-only tweet, then read-back",
+ "calls": [
+  {"url": "https://api.x.com/2/tweets", "method": "POST", "status": 200, "body": {"data": {"id": "t-4"}}},
+  {"url": "https://api.x.com/2/tweets/t-4", "method": "GET", "status": 200, "body": {"data": {"id": "t-4"}}}
+ ]
+}

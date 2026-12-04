@@ -38,11 +38,19 @@ export function xCredsFromEnv(env: NodeJS.ProcessEnv): OAuth1Credentials | null 
 /** Duration in seconds from an mp4's `mvhd` box, or null when it cannot be read. */
 export function mp4DurationSeconds(bytes: Uint8Array): number | null {
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  for (let i = 4; i + 28 < bytes.byteLength; i++) {
+  for (let i = 4; i + 8 <= bytes.byteLength; i++) {
     if (bytes[i] === 0x6d && bytes[i + 1] === 0x76 && bytes[i + 2] === 0x68 && bytes[i + 3] === 0x64) {
       const v = bytes[i + 4];
-      const timescale = v === 1 ? dv.getUint32(i + 24) : dv.getUint32(i + 16);
-      const duration = v === 1 ? Number(dv.getBigUint64(i + 28)) : dv.getUint32(i + 20);
+      // Version 1 stores creation/duration as 64-bit, so the box is longer and the offsets move.
+      if (v === 1) {
+        if (i + 36 > bytes.byteLength) return null;
+        const timescale = dv.getUint32(i + 24);
+        const duration = Number(dv.getBigUint64(i + 28));
+        return timescale > 0 ? duration / timescale : null;
+      }
+      if (i + 24 > bytes.byteLength) return null;
+      const timescale = dv.getUint32(i + 16);
+      const duration = dv.getUint32(i + 20);
       return timescale > 0 ? duration / timescale : null;
     }
   }
@@ -67,7 +75,7 @@ async function uploadImage(creds: OAuth1Credentials, input: PostInput, fetcher: 
 }
 
 /** INIT, APPEND in chunks, FINALIZE, then STATUS until succeeded — bounded, and never silent on failure. */
-async function uploadVideo(
+export async function uploadVideo(
   creds: OAuth1Credentials,
   videoUrl: string,
   fetcher: Fetcher,

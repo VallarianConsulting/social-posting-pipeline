@@ -62,6 +62,8 @@ export interface ResponseLike {
   text: () => Promise<string>;
   /** Only the video path reads a content-type header, so this is optional. */
   headers?: { get: (name: string) => string | null };
+  /** Only the video path reads the body bytes. */
+  arrayBuffer?: () => Promise<ArrayBuffer>;
 }
 
 export type Fetcher = (url: string, init?: RequestInit) => Promise<ResponseLike>;
@@ -79,7 +81,7 @@ export async function readBody(res: ResponseLike, max = 500): Promise<string> {
 export interface Publisher {
   name: string;
   /** False when credentials are missing or the platform is not opted in: nothing is sent and nothing is logged. */
-  enabled(env: NodeJS.ProcessEnv): boolean;
+  enabled(): boolean;
   post(input: PostInput, fetcher: Fetcher): Promise<PostResult>;
   /** Read the post back from the platform. A failed read is `confirmed: false`, never an assumed success. */
   readBack(id: string, fetcher: Fetcher): Promise<{ confirmed: boolean; error?: string }>;

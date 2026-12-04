@@ -1,0 +1,8 @@
+{
+ "platform": "facebook",
+ "note": "image post (photos), then read-back by id",
+ "calls": [
+  {"url": "https://graph.facebook.com/v26.0/pg-1/photos", "method": "POST", "status": 200, "body": {"id": "fb-1"}},
+  {"url": "https://graph.facebook.com/v26.0/fb-1?access_token=fbtoken", "method": "GET", "status": 200, "body": {"id": "fb-1"}}
+ ]
+}

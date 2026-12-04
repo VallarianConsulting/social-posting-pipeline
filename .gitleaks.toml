@@ -1,0 +1,6 @@
+# One named exclusion, with the reason.
+# tests/oauth1.test.ts pins the signer against X's published "creating a signature" example: those values
+# are public documentation constants, not credentials, and the generic-api-key rule flags them as secrets.
+# Excluding that file keeps the scan clean for the right reason; nothing else in this tree holds a secret.
+[ignore]
+paths = ["tests/oauth1.test.ts"]

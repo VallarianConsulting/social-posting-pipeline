@@ -1,0 +1,10 @@
+{
+ "platform": "threads",
+ "note": "three polls, all pending: the bound is reached and the run says so",
+ "calls": [
+  {"url": "https://graph.threads.net/v26.0/th-1/threads", "method": "POST", "status": 200, "body": {"id": "thc-2"}},
+  {"url": "https://graph.threads.net/v26.0/thc-2?fields=status,error_message&access_token=thtoken", "method": "GET", "status": 200, "body": {"status": "PENDING"}},
+  {"url": "https://graph.threads.net/v26.0/thc-2?fields=status,error_message&access_token=thtoken", "method": "GET", "status": 200, "body": {"status": "PENDING"}},
+  {"url": "https://graph.threads.net/v26.0/thc-2?fields=status,error_message&access_token=thtoken", "method": "GET", "status": 200, "body": {"status": "PENDING"}}
+ ]
+}

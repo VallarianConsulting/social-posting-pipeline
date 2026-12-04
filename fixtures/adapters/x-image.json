@@ -1,0 +1,9 @@
+{
+ "platform": "x",
+ "note": "image path: upload, tweet, read-back",
+ "calls": [
+  {"url": "https://api.x.com/2/media/upload", "method": "POST", "status": 200, "body": {"data": {"id": "m-1"}}},
+  {"url": "https://api.x.com/2/tweets", "method": "POST", "status": 200, "body": {"data": {"id": "t-1"}}},
+  {"url": "https://api.x.com/2/tweets/t-1", "method": "GET", "status": 200, "body": {"data": {"id": "t-1"}}}
+ ]
+}

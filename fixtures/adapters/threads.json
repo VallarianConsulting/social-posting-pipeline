@@ -1,0 +1,10 @@
+{
+ "platform": "threads",
+ "note": "container, bounded wait to FINISHED, publish, read-back",
+ "calls": [
+  {"url": "https://graph.threads.net/v26.0/th-1/threads", "method": "POST", "status": 200, "body": {"id": "thc-1"}},
+  {"url": "https://graph.threads.net/v26.0/thc-1?fields=status,error_message&access_token=thtoken", "method": "GET", "status": 200, "body": {"status": "FINISHED"}},
+  {"url": "https://graph.threads.net/v26.0/th-1/threads_publish", "method": "POST", "status": 200, "body": {"id": "th-1"}},
+  {"url": "https://graph.threads.net/v26.0/th-1?access_token=thtoken", "method": "GET", "status": 200, "body": {"id": "th-1"}}
+ ]
+}

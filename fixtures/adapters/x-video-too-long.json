@@ -1,0 +1,7 @@
+{
+ "platform": "x",
+ "note": "the video is fetched, then refused on duration before any upload call",
+ "calls": [
+  {"url": "https://example.test/video.mp4", "method": "GET", "status": 200, "body": null}
+ ]
+}
