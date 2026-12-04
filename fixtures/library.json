@@ -1,0 +1,52 @@
+{
+  "metadata": { "totalPosts": 4, "synthetic": true },
+  "posts": [
+    {
+      "id": "p-1",
+      "day": 1,
+      "category": "word_of_day",
+      "text": "A word for today: serendipity. https://example.test/word",
+      "hashtags": ["synthetic"],
+      "approved_at": "2026-11-01",
+      "approved_by": "editor-one",
+      "needs_media": true,
+      "media": { "image_url": "https://example.test/image/p-1.png", "alt": "serendipity = good fortune" }
+    },
+    {
+      "id": "p-2",
+      "day": 2,
+      "category": "word_of_day",
+      "text": "Second synthetic post, no approval yet.",
+      "hashtags": [],
+      "approved_at": null,
+      "approved_by": null,
+      "needs_media": true,
+      "media": { "image_url": "https://example.test/image/p-2.png", "alt": "a synthetic card" }
+    },
+    {
+      "id": "p-3",
+      "day": 3,
+      "category": "word_of_day",
+      "text": "Third synthetic post, X only, with native video.",
+      "hashtags": [],
+      "approved_at": "2026-11-02",
+      "approved_by": "editor-one",
+      "platforms": ["x"],
+      "video": "https://example.test/video/p-3.mp4",
+      "needs_media": true,
+      "media": { "image_url": "https://example.test/image/p-3.png", "alt": "a synthetic card" }
+    },
+    {
+      "id": "p-4",
+      "day": 4,
+      "category": "one_off",
+      "text": "A dated synthetic post for 2026-12-04.",
+      "hashtags": [],
+      "approved_at": "2026-12-01",
+      "approved_by": "editor-two",
+      "post_on": "2026-12-04",
+      "needs_media": true,
+      "media": { "image_url": "https://example.test/image/p-4.png", "alt": "a synthetic card" }
+    }
+  ]
+}
