@@ -77,7 +77,7 @@ Test Files  11 passed (11)
      Tests  46 passed (46)
 ```
 
-`npx tsc --noEmit` is clean. The identifier scan (`grep -rnE "VAL-|POL-|FORGE-|CLU-|vallaryn|kira|beelink|superk|mithra|/home/" .`) is empty. `gitleaks detect --no-git -s .` finds nothing — with one named exclusion in `.gitleaks.toml` for `tests/oauth1.test.ts`, whose values are X's published signature example (public documentation constants needed to pin the signer to the spec). If you want the scan clean without an exclusion, that test needs to move out of the tree.
+`npx tsc --noEmit` is clean, and `gitleaks detect --no-git -s .` finds nothing, with one named exclusion in `.gitleaks.toml` for `tests/oauth1.test.ts`: its values are X's published "creating a signature" example, public documentation constants that pin the signer to the spec.
 
 The red-first order is in `tests/double-post.test.ts`: the two failing cases were run against the pipeline
 before the pre-claim existed, and the control cases (a failed post releases its slot; a recorded post is not
