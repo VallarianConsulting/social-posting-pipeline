@@ -51,11 +51,12 @@ is for the day counter; the claim is what guarantees one post per slot.
 Five: X (OAuth 1.0a signing, chunked media upload), Facebook, Instagram, Bluesky, Threads. Each one is
 tested against recorded synthetic request/response fixtures in `fixtures/adapters/`, and each has a read-back.
 
-**Which were exercised live:** in the system this came from, the X path was the one actually posting on a
-real account; Instagram direct posting was switched off by policy because another route already posted that
-account, so it never ran live here. I cannot show live traffic for Facebook, Bluesky or Threads from this
-repo, so every adapter in this repository is proven only against fixtures — no test here calls a real
-account.
+**Live versus fixtures:** no adapter in this repository was exercised against a real account — every test
+here runs against recorded synthetic fixtures, and `npm test` makes no network call. The X adapter mirrors
+the behaviour of the path that posts to a real account in the system this came from (it writes the post id
+back to the entry, which is what a live run does); for Facebook, Instagram, Bluesky and Threads I have no
+record of a real post going out through them, so this repo proves those four only against fixtures. I am
+stating what can be shown from the files, not what is likely.
 
 ## Run it
 
